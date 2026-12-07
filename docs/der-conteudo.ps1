@@ -122,9 +122,9 @@ Draw-Panel 0 1 'CURSOS' @(
 ) $null
 
 Draw-Panel 1 1 'TEXTOS' @(
-  @('id','key'), @('titulo','attr'), @('resumo','attr'), @('conteudo','attr'), @('arquivo_pdf','attr'),
-  @('autor','attr'), @('data_publicacao','attr'), @('numero_edicao','attr'), @('imagem_capa','attr'),
-  @('publicado','attr'), @('created_at','attr'), @('updated_at','attr')
+  @('id','key'), @('tipo','attr'), @('titulo','attr'), @('resumo','attr'), @('conteudo','attr'),
+  @('arquivo_pdf','attr'), @('autor','attr'), @('data_publicacao','attr'), @('numero_edicao','attr'),
+  @('imagem','attr'), @('publicado','attr'), @('created_at','attr'), @('updated_at','attr')
 ) $null
 
 # Painel de legenda e notas
@@ -146,7 +146,8 @@ $notas = @(
   '- publicado: o item começa como rascunho e só aparece no site depois de publicado.',
   '- modalidade (eventos e cursos): presencial, online ou hibrido.',
   '- situacao (pesquisas): em_andamento ou concluida; concluída exige ano_fim.',
-  '- textos (boletim): exige conteudo, arquivo_pdf ou os dois.',
+  '- textos: tipo é boletim ou artigo; numero_edicao só se aplica a boletim.',
+  '- textos: exige conteudo (Markdown), arquivo_pdf ou os dois.',
   '- nome_simples (cidades) é calculado a partir de nome_cidade.',
   '- Fotos de cidades: atributo composto (arquivo = foto_x, link = foto_x_link).'
 )
