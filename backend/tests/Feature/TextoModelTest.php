@@ -20,19 +20,32 @@ class TextoModelTest extends TestCase
     private function criarTexto(array $dados = []): Texto
     {
         return Texto::create($dados + [
-            'tipo'            => Texto::TIPO_ARTIGO,
+            'tipo'            => 'artigo',
             'titulo'          => 'Politicas culturais nos municipios',
             'resumo'          => 'Panorama geral.',
-            'conteudo'        => "# Titulo\n\nTexto em **Markdown**.",
+            'conteudo'        => "Primeiro paragrafo.\n\nSegundo paragrafo.",
             'autor'           => 'Equipe LACIS',
             'data_publicacao' => '2026-11-06',
             'publicado'       => true,
         ]);
     }
 
-    public function test_tipos_validos_estao_nas_constantes(): void
+    public function test_tipo_e_categoria_livre_em_texto(): void
     {
-        $this->assertSame(['boletim', 'artigo'], Texto::TIPOS);
+        $texto = $this->criarTexto(['tipo' => 'Relatório de pesquisa'])->fresh();
+
+        $this->assertSame('Relatório de pesquisa', $texto->tipo);
+        $this->assertSame('Relatório de pesquisa', $texto->paraPublico()['tipo']);
+    }
+
+    public function test_conteudo_e_guardado_como_texto_simples_sem_alteracao(): void
+    {
+        $conteudo = "Linha 1\nLinha 2 com # e ** que nao sao formatacao.";
+
+        $texto = $this->criarTexto(['conteudo' => $conteudo])->fresh();
+
+        $this->assertSame($conteudo, $texto->conteudo);
+        $this->assertSame($conteudo, $texto->paraPublico()['conteudo']);
     }
 
     public function test_casts_de_data_e_publicado(): void
@@ -60,7 +73,7 @@ class TextoModelTest extends TestCase
     public function test_para_publico_monta_urls_dos_arquivos(): void
     {
         $dados = $this->criarTexto([
-            'tipo'          => Texto::TIPO_BOLETIM,
+            'tipo'          => 'boletim',
             'numero_edicao' => '12/2026',
             'imagem'        => 'textos/capa.webp',
             'arquivo_pdf'   => 'textos/boletim-12.pdf',

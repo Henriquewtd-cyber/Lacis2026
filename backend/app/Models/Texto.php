@@ -7,10 +7,7 @@ use Illuminate\Support\Facades\Storage;
 
 class Texto extends Model
 {
-    public const TIPO_BOLETIM = 'boletim';
-    public const TIPO_ARTIGO = 'artigo';
-    public const TIPOS = [self::TIPO_BOLETIM, self::TIPO_ARTIGO];
-
+    // 'tipo' e uma categoria em texto livre: a lista de categorias ainda sera definida.
     protected $table = 'textos';
 
     protected $fillable = [

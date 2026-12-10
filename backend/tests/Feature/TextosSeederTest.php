@@ -16,8 +16,8 @@ class TextosSeederTest extends TestCase
         $this->seed(TextosSeeder::class);
 
         $this->assertSame(5, Texto::count());
-        $this->assertSame(2, Texto::where('tipo', Texto::TIPO_BOLETIM)->count());
-        $this->assertSame(3, Texto::where('tipo', Texto::TIPO_ARTIGO)->count());
+        $this->assertSame(2, Texto::where('tipo', 'boletim')->count());
+        $this->assertSame(3, Texto::where('tipo', 'artigo')->count());
         $this->assertSame(4, Texto::where('publicado', true)->count());
         $this->assertSame(1, Texto::where('publicado', false)->count());
     }
@@ -28,7 +28,7 @@ class TextosSeederTest extends TestCase
 
         $this->assertSame(
             0,
-            Texto::where('tipo', Texto::TIPO_BOLETIM)->whereNull('numero_edicao')->count()
+            Texto::where('tipo', 'boletim')->whereNull('numero_edicao')->count()
         );
     }
 }
