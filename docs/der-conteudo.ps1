@@ -104,9 +104,9 @@ Draw-Node @{ n = 'CIDADES'; t = 'entity'; x = [float]$cx; y = [float]$cy }
 $g.DrawString('(tabela já existente - dirigentes de cultura)', $fontS, $brush, 30, [float]($oy + 25))
 
 Draw-Panel 1 0 'EVENTOS' @(
-  @('id','key'), @('titulo','attr'), @('descricao','attr'), @('inicio','attr'), @('termino','attr'),
-  @('modalidade','attr'), @('local','attr'), @('cidade','attr'), @('uf','attr'), @('link','attr'),
-  @('imagem_capa','attr'), @('publicado','attr'), @('created_at','attr'), @('updated_at','attr')
+  @('id','key'), @('titulo','attr'), @('resumo','attr'), @('data','attr'), @('horario','attr'),
+  @('local','attr'), @('imagem','attr'), @('video_url','attr'), @('link','attr'),
+  @('publicado','attr'), @('created_at','attr'), @('updated_at','attr')
 ) $null
 
 Draw-Panel 2 0 'PESQUISAS' @(
@@ -122,9 +122,9 @@ Draw-Panel 0 1 'CURSOS' @(
 ) $null
 
 Draw-Panel 1 1 'TEXTOS' @(
-  @('id','key'), @('titulo','attr'), @('resumo','attr'), @('conteudo','attr'), @('arquivo_pdf','attr'),
-  @('autor','attr'), @('data_publicacao','attr'), @('numero_edicao','attr'), @('imagem_capa','attr'),
-  @('publicado','attr'), @('created_at','attr'), @('updated_at','attr')
+  @('id','key'), @('tipo','attr'), @('titulo','attr'), @('resumo','attr'), @('conteudo','attr'),
+  @('arquivo_pdf','attr'), @('autor','attr'), @('data_publicacao','attr'), @('numero_edicao','attr'),
+  @('imagem','attr'), @('publicado','attr'), @('created_at','attr'), @('updated_at','attr')
 ) $null
 
 # Painel de legenda e notas
@@ -142,11 +142,13 @@ foreach ($it in $items) {
 $g.DrawString('Notas', $fontH, $brush, [float]$lx, [float]($iy + 15))
 $notas = @(
   '- As cinco tabelas são independentes: não há relacionamentos nem chaves estrangeiras.',
-  '- eventos.cidade e eventos.uf são texto livre, sem ligação com a tabela cidades.',
   '- publicado: o item começa como rascunho e só aparece no site depois de publicado.',
-  '- modalidade (eventos e cursos): presencial, online ou hibrido.',
+  '- eventos: imagem é o caminho do arquivo; video_url é um link do YouTube ou Vimeo.',
+  '- modalidade (cursos): presencial, online ou hibrido.',
   '- situacao (pesquisas): em_andamento ou concluida; concluída exige ano_fim.',
-  '- textos (boletim): exige conteudo, arquivo_pdf ou os dois.',
+  '- textos: tipo é uma categoria em texto livre (a lista ainda será definida).',
+  '- textos: numero_edicao é opcional.',
+  '- textos: exige conteudo (texto simples), arquivo_pdf ou os dois.',
   '- nome_simples (cidades) é calculado a partir de nome_cidade.',
   '- Fotos de cidades: atributo composto (arquivo = foto_x, link = foto_x_link).'
 )
